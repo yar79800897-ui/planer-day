@@ -151,9 +151,9 @@ textarea{resize:vertical;min-height:52px;}
 .nav-btn.active .nic{opacity:1;transform:translateY(-1px);}
 
 /* Column layout for schedule day picker */
-.dayel{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:12px;}
-.dayel select{border:1px solid var(--border);border-radius:10px;padding:9px;font-size:14px;background:var(--inp);color:var(--text);min-width:0;}
-.dayel .btn.sm{white-space:nowrap;}
+.dayel{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-items:center;margin-bottom:12px;}
+.dayel input[type="date"]{grid-column:1 / -1;border:1px solid var(--border);border-radius:12px;padding:11px;font-size:15px;background:var(--inp);color:var(--text);width:100%;}
+.dayel .btn.sm{white-space:nowrap;width:100%;}
 .field{margin-bottom:12px;}
 .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;}
 .field input,.field select{
@@ -272,8 +272,9 @@ textarea{resize:vertical;min-height:52px;}
       <div class="card">
         <h3><span class="ic">⏰</span>Распорядок на день</h3>
         <div class="dayel">
-          <select id="dayPicker"></select>
+          <input type="date" id="dayPicker">
           <button class="btn sm ghost" id="dayToday">Сегодня</button>
+          <button class="btn sm ghost" id="dayTomorrow">Завтра</button>
         </div>
         <div class="add-row">
           <input id="slotTitle" type="text" placeholder="Что делаем? (например: зарядка)" autocomplete="off">
@@ -551,13 +552,11 @@ function renderNotes(){
 function slotsFor(d){ return st.slots[d]||[]; }
 function initDayPicker(){
   const sel=document.getElementById('dayPicker');
-  for(let i=0;i<7;i++){
-    const opt=document.createElement('option'); opt.value=addDays(weekStart(todayISO()),i); opt.textContent=ruDate(addDays(weekStart(todayISO()),i));
-    sel.appendChild(opt);
-  }
+  sel.type='date';
   sel.value=curDate;
-  sel.onchange=()=>{ curDate=sel.value; renderAll(); };
+  sel.onchange=()=>{ curDate=sel.value||curDate; renderAll(); sel.blur(); };
   document.getElementById('dayToday').onclick=()=>{ curDate=todayISO(); sel.value=curDate; renderAll(); };
+  document.getElementById('dayTomorrow').onclick=()=>{ curDate=addDays(todayISO(),1); sel.value=curDate; renderAll(); };
 }
 function renderSchedule(){
   const cont=document.getElementById('schedule');
