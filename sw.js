@@ -1,4 +1,4 @@
-const CACHE = "planer-v3";
+const CACHE = "planer-v4";
 const ASSETS = [
   "./",
   "./index.html",
