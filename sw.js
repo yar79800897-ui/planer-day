@@ -1,7 +1,8 @@
-const CACHE = "planer-v4";
+const CACHE = "planer-v5";
 const ASSETS = [
   "./",
   "./index.html",
+  "./app.html",
   "./manifest.webmanifest",
   "./icons/icon-144.png",
   "./icons/icon-192.png",

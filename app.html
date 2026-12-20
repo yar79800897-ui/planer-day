@@ -208,15 +208,15 @@ textarea{resize:vertical;min-height:52px;}
 .count-card .cap{font-size:13px;color:var(--text);line-height:1.3;}
 
 /* Weekday schedule rows (inside subject) */
-.wd-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.wd-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);flex-wrap:nowrap;}
 .wd-row:last-child{border-bottom:none;}
-.wd-row .wd-label{width:34px;font-weight:700;font-size:13px;color:var(--muted);flex-shrink:0;}
+.wd-row .wd-label{width:30px;font-weight:700;font-size:13px;color:var(--muted);flex-shrink:0;text-align:center;}
 .wd-row .wd-toggle{flex-shrink:0;}
-.wd-time{display:flex;align-items:center;gap:5px;flex:1;}
-.wd-time input{flex:1;min-width:0;}
+.wd-time{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;}
+.wd-time input{flex:1 1 0;min-width:0;max-width:100px;border:1px solid var(--border);border-radius:9px;padding:7px 4px;font-size:14px;width:100%;background:var(--inp);color:var(--text);min-width:74px;}
 .wd-time .time-sep{flex-shrink:0;}
-.wd-done{width:104px;flex-shrink:0;}
-.wd-done button{width:100%;}
+.wd-done{flex:0 0 auto;width:auto;}
+.wd-done button{width:auto;padding:9px 10px;font-size:13px;white-space:nowrap;}
 
 /* Summary blocks */
 .sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
